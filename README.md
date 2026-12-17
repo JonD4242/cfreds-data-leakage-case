@@ -89,6 +89,10 @@ NIST publishes a full scenario walkthrough and a 60-question answer key ([PDF](h
 - **Recycle Bin / anti-forensics, clarified:** the official timeline shows the leaked files were removed from the PC with a plain Shift+Delete on 2015-03-24 (never touching the Recycle Bin), and the real anti-forensic cleanup happened the next morning (2015-03-25): deleting some Outlook emails, wiping `\Desktop\temp` with **Eraser using a DoD 5220.22-M 7-pass overwrite**, emptying the Recycle Bin, Shift+Deleting the Eraser/CCleaner installers, and uninstalling CCleaner and iCloud. So "emptying the Recycle Bin" genuinely was a deliberate anti-forensic step — it just happened to be emptying a folder that, at that moment, held only routine OS debris rather than the leaked documents, which matches what we observed.
 - **Scope gap:** NIST also provides a second USB image (RM#2) and a CD-R image (RM#3) that the suspect used to physically carry the data out, plus renamed-file-extension disguises (e.g. `.xlsx` → `.jpg`) and a company network share (`\\10.11.11.128\secured_drive`) the data was staged through. None of that is visible from the PC image alone — this project analyzed the PC image only, so several of NIST's 60 questions (recovering files from RM#2/RM#3, tracing the network drive) are out of scope for what's documented here.
 
+NIST's own graphical summary of the full scenario (reproduced below, from the official answer key — a U.S. government work) lines up well with what this analysis independently recovered from the PC image alone:
+
+![NIST official timeline diagram of the Data Leakage Case scenario](evidence/11-nist-official-timeline-diagram.png)
+
 ## Evidence
 
 - `evidence/01-ftkimager-data-leakage-mounted-filesystem.png` — FTK Imager Evidence Tree showing the mounted Windows 7 NTFS volume's root directory
@@ -101,6 +105,7 @@ NIST publishes a full scenario walkthrough and a 60-question answer key ([PDF](h
 - `evidence/08-ftkimager-googledrive-appdata.png` — AppData evidence that the Google Drive client was installed and actively running
 - `evidence/09-ftkimager-outlook-ost-informant-email.png` — Outlook OST file tying the insider persona to a specific email address
 - `evidence/10-ftkimager-recyclebin-deleted-files.png` — Recycle Bin contents showing a bulk-deletion cleanup event
+- `evidence/11-nist-official-timeline-diagram.png` — NIST's own graphical timeline of the full scenario, from the official answer key (reproduced here for reference; NIST publication, a U.S. government work)
 
 ## Tools & Techniques Demonstrated
 
