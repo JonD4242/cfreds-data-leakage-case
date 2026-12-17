@@ -71,6 +71,16 @@ This timestamp falls between the two USB connection events above, consistent wit
 
 During analysis, a cross-check of KAPE's module output (`LECmd` CSV) revealed that of 441 total LNK records parsed, only 46 actually originated from the evidence image (`SourceFile` path containing `Targets\G\`) — the remaining 395 were LNK files from the live analysis VM itself, picked up because the KAPE module's source parameter (`--msource`) was left pointed at the whole `C:` drive rather than scoped to the evidence's collected-target subfolder. Every finding reported above was verified against each tool's `SourceFile` column to confirm it genuinely originated from the mounted evidence (`G:`) and not from the analysis workstation. This is a useful reminder that KAPE module output must always be provenance-checked, especially when module sourcing and target sourcing point at different drives.
 
+## Manual Review: Browsing the Mounted Image Directly
+
+Beyond the automated KAPE/EZTools pass, the mounted evidence volume was also browsed manually in FTK Imager to inspect the user profile directly, confirming and extending the automated findings:
+
+- **Desktop** (`Users\informant\Desktop`) contains the actual leaked document in three forms — `Resignation_Letter_(Iaman_Informant).docx` (11,893 bytes, matching the LNK target exactly), a 174 KB `.xps` export, and recovered file slack/INDX remnants of a deleted copy — plus a `Google Drive.lnk` shortcut and a deleted `[QAT` folder.
+- **Downloads** (`Users\informant\Downloads`) contains `googledrivesync.exe` (860 KB) and `icloudsetup.exe` (69 MB), confirming the insider installed both Google Drive and iCloud sync clients as exfiltration channels.
+- **AppData\Local\Google\Drive** confirms the Google Drive desktop client was actually installed and run, not just downloaded.
+- **AppData\Local\Microsoft\Outlook** contains a personal `.ost` file literally named `iaman.informant@nist.gov.ost` (16.8 MB, plus file slack and `.tmp` remnants), directly tying the insider persona to a specific email identity used on the machine.
+- **$Recycle.Bin** (`S-1-5-21-...-1000`) contains 26 deleted items — mostly `.jpg` images and a renamed `.exe` — all deleted within the same ~20-minute window on 2015-03-24, consistent with a bulk anti-forensic cleanup pass.
+
 ## Evidence
 
 - `evidence/01-ftkimager-data-leakage-mounted-filesystem.png` — FTK Imager Evidence Tree showing the mounted Windows 7 NTFS volume's root directory
@@ -78,6 +88,11 @@ During analysis, a cross-check of KAPE's module output (`LECmd` CSV) revealed th
 - `evidence/03-kape-eztools-run-complete.png` — KAPE's completion summary (18 processors executed)
 - `evidence/04-lecmd-resignation-letter-lnk.png` — LECmd-parsed LNK metadata for the resignation letter shortcut
 - `evidence/05-recmd-usb-device-history.png` — RECmd-parsed USB device history showing both SanDisk device connections
+- `evidence/06-ftkimager-desktop-leaked-files.png` — Desktop folder of the `informant` profile, showing the resignation letter in multiple formats plus a Google Drive shortcut
+- `evidence/07-ftkimager-downloads-cloud-sync-installers.png` — Downloads folder showing the Google Drive and iCloud sync client installers
+- `evidence/08-ftkimager-googledrive-appdata.png` — AppData evidence that the Google Drive client was installed and actively running
+- `evidence/09-ftkimager-outlook-ost-informant-email.png` — Outlook OST file tying the insider persona to a specific email address
+- `evidence/10-ftkimager-recyclebin-deleted-files.png` — Recycle Bin contents showing a bulk-deletion cleanup event
 
 ## Tools & Techniques Demonstrated
 
