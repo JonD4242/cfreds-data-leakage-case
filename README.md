@@ -79,7 +79,7 @@ Beyond the automated KAPE/EZTools pass, the mounted evidence volume was also bro
 - **Downloads** (`Users\informant\Downloads`) contains `googledrivesync.exe` (860 KB) and `icloudsetup.exe` (69 MB), confirming the insider installed both Google Drive and iCloud sync clients as exfiltration channels.
 - **AppData\Local\Google\Drive** confirms the Google Drive desktop client was actually installed and run, not just downloaded.
 - **AppData\Local\Microsoft\Outlook** contains a personal `.ost` file literally named `iaman.informant@nist.gov.ost` (16.8 MB, plus file slack and `.tmp` remnants), directly tying the insider persona to a specific email identity used on the machine.
-- **$Recycle.Bin** (`S-1-5-21-...-1000`) contains 26 deleted items — mostly `.jpg` images and a renamed `.exe` — all deleted within the same ~20-minute window on 2015-03-24, consistent with a bulk anti-forensic cleanup pass.
+- **$Recycle.Bin** (`S-1-5-21-...-1000`) contains 26 deleted items. Inspecting the `$I` metadata records (which embed the original path/filename even when content is gone) shows every one of them originated from `AppData\Local\Microsoft\Windows\Burn\Burn\` — the Windows Installer bootstrapper cache (e.g. a stock `Chrysanthemum.jpg` wallpaper sample, an `IE11-Windows6.1-...` installer temp file). This is routine OS/IE-update cleanup, **not** evidence of user-driven anti-forensic activity. The corresponding `$R` (content) records are almost all 0 bytes — the underlying clusters were already reused/overwritten, so this content is not recoverable by simple undelete. The `informant` account's own Recycle Bin folder was empty aside from `desktop.ini`.
 
 ## Evidence
 
